@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Job Tracker || Tleubay Almaz</title>
+</head>
+<body>
+    <h1><%= title %></h1>
+    <p>Date: <%= date%></p>
+    <form action="applications" method="POST">
+        <input type="text" name="company" placeholder="Company name">
+        <input type="text" name="role" placeholder="Position">
+        <select name="status">
+            <option value="applied">Applied</option>
+            <option value="offer">Offer</option>
+            <option value="interview">Interview</option>
+            <option value="reject">Rejected</option>
+        </select>
+        <button type="submit">Add Application</button>
+    </form>
+
+    <a href="/about"><button>About?</button></a>
+
+
+</body>
+</html>
