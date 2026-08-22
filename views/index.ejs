@@ -20,6 +20,12 @@
         <button type="submit">Add Application</button>
     </form>
 
+    <h2>Your applications: </h2><br>
+    <ul>
+        <% applications.forEach((application) => { %>
+            <li><%=application.company%> - <%=application.role%> (<%=application.status%>)</li>
+        <%});%>
+    </ul>
     <a href="/about"><button>About?</button></a>
 
 
