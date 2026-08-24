@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Job Tracker || Tleubay Almaz</title>
+    <link rel="stylesheet" href="/style.css">
 </head>
 <body>
     <h1><%= title %></h1>
@@ -23,8 +24,23 @@
     <h2>Your applications: </h2><br>
     <ul>
         <% applications.forEach((application) => { %>
-            <li><%=application.company%> - <%=application.role%> (<%=application.status%>)</li>
+            <li>
+                <%=application.company%> - <%=application.role%> (<%=application.status%>)
+                <form action="/applications/<%= application.id %>/delete" method="POST" style="display:inline">
+                    <button type="submit">Delete</button>
+                </form>
+                <form action="/applications/<%= application.id %>/update" method="POST" style="display:inline">
+                    <select name="status">
+                        <option value="applied">Applied</option>
+                        <option value="interview">Interview</option>
+                        <option value="offer">Offer</option>
+                        <option value="reject">Rejected</option>
+                    </select>
+                    <button type="submit">Update</button>
+                </form>
+            </li>
         <%});%>
+        
     </ul>
     <a href="/about"><button>About?</button></a>
 
