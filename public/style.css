@@ -1,58 +1,224 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+* {
+    box-sizing: border-box;
+}
+
 body {
-    font-family: 'Segoe UI', sans-serif;
-    background-color: #212222;
-    font-size: 24px;
+    font-family: 'Space Grotesk', sans-serif;
+    background-color: #0f1115;
+    background-image: radial-gradient(circle at 20% 20%, #171a21 0%, #0f1115 55%);
+    color: #e4e6eb;
+    margin: 0;
+    min-height: 100vh;
+    line-height: 1.5;
 }
 
 h1 {
-    color: #F2F0EF;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #f4f4f5;
 }
+
+/* ---------- shared form/input/button styles ---------- */
 
 form {
     display: flex;
     flex-direction: column;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-bottom: 10px;
+    gap: 12px;
 }
 
-input, select, button {
-    border-radius: 5px;
-    padding: 6px 10px;
-    border: 1px solid #cbd5e1;
+input, select {
+    background-color: #0f1115;
+    border: 1px solid #2a2e38;
+    border-radius: 8px;
+    padding: 12px 14px;
+    color: #e4e6eb;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 0.95rem;
+    transition: border-color 0.2s ease;
+}
+
+input::placeholder {
+    color: #5a5f6b;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #6366f1;
 }
 
 button {
-    background: #5325eb;
+    background: #6366f1;
     color: white;
     border: none;
+    border-radius: 8px;
+    padding: 13px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    font-family: 'Space Grotesk', sans-serif;
     cursor: pointer;
-    transition: background-color 0.3s ease-out, box-shadow 0.3s ease-out;
+    transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 button:hover {
-    background-color: #7651f0;
-    box-shadow: 0px -5px 10 5;
+    background: #4f52e0;
 }
 
-ul {
-    list-style: none;
-    padding: 0;
+button:active {
+    transform: scale(0.98);
 }
 
-li {
-    background: white;
-    padding: 12px 16px;
-    border-radius: 8px;
-    margin-bottom: 8px;
+/* ---------- login/register page ---------- */
+
+.login-page {
     display: flex;
-    justify-content: space-between;
-    align-items: center;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    justify-content: center;
+    padding-top: 100px;
 }
 
 .login-wrapper {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    background-color: #171a21;
+    border-radius: 16px;
+    align-items: stretch;
+    width: 100%;
+    max-width: 400px;
+    padding: 40px 36px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4);
 }
+
+.login-wrapper h1 {
+    font-size: 1.6rem;
+    margin: 0 0 4px;
+}
+
+.login-wrapper .subtitle {
+    color: #8b8f9a;
+    font-size: 0.9rem;
+    margin: 0 0 24px;
+}
+
+.login-wrapper a {
+    color: #8b8f9a;
+    font-size: 0.85rem;
+    text-align: center;
+    margin-top: 18px;
+    text-decoration: none;
+}
+
+.login-wrapper a:hover {
+    color: #6366f1;
+}
+
+/* ---------- dashboard page ---------- */
+
+.dashboard-page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 60px 24px;
+}
+
+.dashboard-page h1 {
+    font-size: 1.9rem;
+    margin-bottom: 4px;
+}
+
+.dashboard-page p {
+    color: #8b8f9a;
+    margin-top: 0;
+}
+
+.log-container {
+    background-color: #171a21;
+    border: 1px solid #262a33;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 24px 0;
+}
+
+.log-container form {
+    flex-direction: row;
+    flex-wrap: wrap;
+}
+
+.log-container input,
+.log-container select {
+    flex: 1;
+    min-width: 140px;
+}
+
+.log-container button {
+    flex: none;
+    padding: 12px 20px;
+}
+
+.applications-container {
+    margin-top: 40px;
+}
+
+.applications-container h2 {
+    font-size: 1.3rem;
+    margin-bottom: 16px;
+    color: #f4f4f5;
+}
+
+.applications-container ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.applications-container li {
+    background-color: #171a21;
+    border: 1px solid #262a33;
+    border-radius: 10px;
+    padding: 16px 18px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.applications-container li span {
+    font-size: 0.95rem;
+}
+
+.applications-container li .actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.applications-container li form {
+    flex-direction: row;
+    gap: 8px;
+}
+
+.applications-container li select {
+    padding: 6px 8px;
+    font-size: 0.85rem;
+}
+
+.applications-container li button {
+    padding: 6px 14px;
+    font-size: 0.85rem;
+}
+
+.logout {
+    width: auto;
+    background-color: #171a21;
+    padding: 10px 20px;
+}
+
+.logout-form {
+    display: block;
+    margin: 40px auto 0;
+    width: fit-content;
+}
+

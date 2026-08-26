@@ -114,6 +114,16 @@ app.post("/applications/:id/update", requireLogin, async (req, res) => {
         res.status(500).send("Something went wrong");
     }
 });
+
+app.post("/logout", (req, res) => {
+ req.session.destroy((err) => {
+    if(err) {
+        return res.status(500).send("Something went wrogn!");
+    }
+    res.clearCookie('connect.sid');
+    res.redirect("/login");
+ });
+});
     
 
 app.get("/about", (req, res) => {

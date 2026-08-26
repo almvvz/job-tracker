@@ -6,44 +6,50 @@
     <title>Job Tracker || Tleubay Almaz</title>
     <link rel="stylesheet" href="/style.css">
 </head>
-<body>
-    <h1><%= title %></h1>
-    <p>Date: <%= date%></p>
-    <form action="applications" method="POST">
-        <input type="text" name="company" placeholder="Company name">
-        <input type="text" name="role" placeholder="Position">
-        <select name="status">
-            <option value="applied">Applied</option>
-            <option value="offer">Offer</option>
-            <option value="interview">Interview</option>
-            <option value="reject">Rejected</option>
-        </select>
-        <button type="submit">Add Application</button>
+<body class="dashboard-page">
+    <div class="log-container">
+        <h1><%= title %></h1>
+        <p>Date: <%= date%></p>
+        <form action="applications" method="POST">
+            <input type="text" name="company" placeholder="Company name">
+            <input type="text" name="role" placeholder="Position">
+            <select name="status">
+                <option value="applied">Applied</option>
+                <option value="offer">Offer</option>
+                <option value="interview">Interview</option>
+                <option value="reject">Rejected</option>
+            </select>
+            <button type="submit">Add Application</button>
+        </form>
+    </div>
+
+    <div class="applications-container">
+        <h2>Your applications: </h2><br>
+        <ul>
+            <% applications.forEach((application) => { %>
+                <li>
+                    <span><%= application.company %> — <%= application.role %> (<%= application.status %>)</span>
+                    <div style="display:flex; gap:8px;">
+                        <form action="/applications/<%= application.id %>/delete" method="POST">
+                            <button type="submit">Delete</button>
+                        </form>
+                        <form action="/applications/<%= application.id %>/update" method="POST">
+                            <select name="status">
+                                <option value="applied">Applied</option>
+                                <option value="interview">Interview</option>
+                                <option value="offer">Offer</option>
+                                <option value="reject">Rejected</option>
+                            </select>
+                            <button type="submit">Update</button>
+                        </form>
+                    </div>
+                </li>
+            <%});%>
+        </ul>
+    </div>
+    <form class="logout-form" action="/logout" method="POST">
+            <button class="logout" type="submit">Log out</button>
     </form>
-
-    <h2>Your applications: </h2><br>
-    <ul>
-        <% applications.forEach((application) => { %>
-            <li>
-                <%=application.company%> - <%=application.role%> (<%=application.status%>)
-                <form action="/applications/<%= application.id %>/delete" method="POST" style="display:inline">
-                    <button type="submit">Delete</button>
-                </form>
-                <form action="/applications/<%= application.id %>/update" method="POST" style="display:inline">
-                    <select name="status">
-                        <option value="applied">Applied</option>
-                        <option value="interview">Interview</option>
-                        <option value="offer">Offer</option>
-                        <option value="reject">Rejected</option>
-                    </select>
-                    <button type="submit">Update</button>
-                </form>
-            </li>
-        <%});%>
-        
-    </ul>
-    <a href="/about"><button>About?</button></a>
-
 
 </body>
 </html>
